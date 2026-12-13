@@ -3,7 +3,15 @@ class Task:
         self.id = id
         self.name = name
         self.description = description
-        self.priority = priority
+        self.priority = self.normalize_priority(priority)
 
-    def display(self):
+    def display(self) -> str:
         return f"{self.id} - name : {self.name} , description : {self.description} , priority : {self.priority}"
+
+    @staticmethod
+    def normalize_priority(valeu: str) -> str:
+        allowed = ("High", "Medium", "Low")
+        cleaned = valeu.strip().capitalize()
+        if cleaned not in allowed:
+            raise ValueError(f"invalid priority: {valeu}")
+        return cleaned
