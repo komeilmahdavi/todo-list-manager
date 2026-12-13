@@ -9,9 +9,9 @@ class Task:
         return f"{self.id} - name : {self.name} , description : {self.description} , priority : {self.priority}"
 
     @staticmethod
-    def normalize_priority(valeu: str) -> str:
+    def normalize_priority(value: str) -> str:
         allowed = ("High", "Medium", "Low")
-        cleaned = valeu.strip().capitalize()
+        cleaned = value.strip().capitalize()
         if cleaned not in allowed:
-            raise ValueError(f"invalid priority: {valeu}")
+            raise ValueError(f"invalid priority: {value}")
         return cleaned
