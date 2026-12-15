@@ -1,7 +1,7 @@
 from todo_list import ToDoList
 
 def main():
-    actions={
+    actions = {
         "1": add_new_task,
         "2": delete_task,
         "3": show_all,
@@ -10,19 +10,17 @@ def main():
     todo = ToDoList()
     while True:
         print_menu()
-        choice=input("enter number(1-5): ").strip()
+        choice = input(f"enter number(1-{len(actions)+1}): ").strip()
         if choice == "5":
             print("Goodbye")
             break
-        action=actions.get(choice)
+        action = actions.get(choice)
         if action is None:
-            print("please choose betwen 1 and 5")
+            print(f"please choose betwen 1 and {len(actions)+1}")
             continue
         action(todo)
         
-
-
-def print_menu():
+def print_menu() -> None:
     print("===== To-do list management system =====")
     print("1- add task")
     print("2- dalate task")
@@ -31,20 +29,20 @@ def print_menu():
     print("5- exit")
 
 def add_new_task(todo: ToDoList) -> None:
-    name=input("enter name for task: ").strip()
-    description=input("description: ")
-    try:
+    name = input("enter name for task: ").strip()
+    description = input("description: ")
+    while True:
         print("Priority options: High, Medium, Low")
-        priority=input("enter priority: ")
-        todo.add_task(name, description, priority)
-        print("add tasks successfully")
-    except ValueError:
-        print("error!!Priority options: High, Medium, Low")
-        return
+        priority = input("enter priority: ")
+        try:
+            todo.add_task(name, description, priority)
+            print("add tasks successfully")
+            break
+        except ValueError:
+            print("error!! Priority options: High, Medium, Low")
 
-
-def delete_task(todo: ToDoList):
-    task_id = input("task id to delet: ").strip()
+def delete_task(todo: ToDoList) -> None:
+    task_id = input("task id to delete: ").strip()
     if not task_id.isdigit() or int(task_id)<1:
         print("error:please enter possetive number,for example 2") 
         return
@@ -53,14 +51,13 @@ def delete_task(todo: ToDoList):
     else:
         print("The ID does not exist.")   
 
-
 def show_all(todo: ToDoList) -> None:
     tasks = todo.get_all()
     if tasks:
         for task in tasks:
-            print("="*30)
+            print("=" * 30)
             print(task.display())
-        print("="*30)
+        print("=" * 30)
     else:
         print("tasks list is empty choose 1 to add one")
 
@@ -71,12 +68,12 @@ def search_task(todo: ToDoList) -> None:
         return
     result = todo.search(name)
     if not result:    
-        print(f"no task found with name {name.strip()}.")
+        print(f"no task found with name {name}.")
         return
     for task in result:
-        print("="*30)
+        print("=" * 30)
         print(task.display())
-    print("="*30)
+    print("=" * 30)
 
-
-main()
+if __name__=="__main__":
+    main()
