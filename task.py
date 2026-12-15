@@ -6,7 +6,7 @@ class Task:
         self.priority = self.normalize_priority(priority)
 
     def display(self) -> str:
-        return f"{self.id} - name : {self.name} , description : {self.description} , priority : {self.priority}"
+        return f"{self.id}- name: {self.name}, description: {self.description}, priority: {self.priority}"
 
     @staticmethod
     def normalize_priority(value: str) -> str:
