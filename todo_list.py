@@ -41,17 +41,17 @@ class ToDoList:
         with open("last_id.txt", "w", encoding="utf-8") as file:
             file.write(str(self.last_id))
 
-    def load(self) -> None:
+    def load(self ,file_name="tasks.csv") -> None:
         try:
             with open("last_id.txt", "r", encoding="utf-8") as file:
                 last_id_read = int(file.read())
         except (ValueError,FileNotFoundError):
             last_id_read = 0
 
+        self.tasks_list = []
+        count_id = set()
         try:
-            self.tasks_list = []
-            count_id =set()
-            with open("tasks.csv", "r", encoding="utf-8") as file:
+            with open(file_name, "r", encoding="utf-8",newline="") as file:
                 data = csv.DictReader(file)            
                 for row in data:
                     if any(Value is None for Value in row.values()):
