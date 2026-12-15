@@ -40,3 +40,38 @@ class ToDoList:
                 csvwriter.writerow(row)
         with open("last_id.txt", "w", encoding="utf-8") as file:
             file.write(str(self.last_id))
+
+    def load(self) -> None:
+        try:
+            with open("last_id.txt", "r", encoding="utf-8") as file:
+                last_id_read = int(file.read())
+        except (ValueError,FileNotFoundError):
+            last_id_read = 0
+
+        try:
+            self.tasks_list = []
+            count_id =set()
+            with open("tasks.csv", "r", encoding="utf-8") as file:
+                data = csv.DictReader(file)            
+                for row in data:
+                    if any(Value is None for Value in row.values()):
+                        continue
+                    try:
+                        id = int(row["id"])
+                        if id in count_id:
+                            raise ValueError
+                        else:    
+                            count_id.add(id)
+                        name = row["name"]
+                        description = row["description"]
+                        priority = row["priority"]
+                        task = Task(id, name, description, priority)
+                        self.tasks_list.append(task)
+                    except (ValueError,KeyError):
+                        continue
+                    
+        except FileNotFoundError:
+            ...
+        
+        self.last_id = max(max(count_id, default=0), last_id_read)
+
