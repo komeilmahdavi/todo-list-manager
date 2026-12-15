@@ -13,17 +13,17 @@ def main():
             print_menu()
             choice = input(f"enter number(1-{len(actions)+1}): ").strip()
             if choice == "5":
-                print("Goodbye")
                 break
             action = actions.get(choice)
             if action is None:
                 print(f"please choose betwen 1 and {len(actions)+1}")
                 continue
             action(todo)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt,EOFError):
         pass
     finally:
-        print("\n****Goodby****")
+        todo.save()
+        print("\n****Goodbye****")
     
 def print_menu() -> None:
     print("===== To-do list management system =====")
@@ -34,14 +34,19 @@ def print_menu() -> None:
     print("5- exit")
 
 def add_new_task(todo: ToDoList) -> None:
-    name = input("enter name for task: ").strip()
+    while True:
+        name = input("enter name for task: ").strip()
+        if not name:
+            print("name is not empty!!!")
+            continue
+        break
     description = input("description: ")
     while True:
         print("Priority options: High, Medium, Low")
-        priority = input("enter priority: ")
+        priority = input("enter priority: ").strip()
         try:
-            todo.add_task(name, description, priority)
-            print("add tasks successfully")
+            task = todo.add_task(name, description, priority)
+            print(f"add ({task.display()}) =>successfully")
             break
         except ValueError:
             print("error!! Priority options: High, Medium, Low")
