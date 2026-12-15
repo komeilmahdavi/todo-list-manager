@@ -8,18 +8,23 @@ def main():
         "4": search_task
     }
     todo = ToDoList()
-    while True:
-        print_menu()
-        choice = input(f"enter number(1-{len(actions)+1}): ").strip()
-        if choice == "5":
-            print("Goodbye")
-            break
-        action = actions.get(choice)
-        if action is None:
-            print(f"please choose betwen 1 and {len(actions)+1}")
-            continue
-        action(todo)
-        
+    try:
+        while True:
+            print_menu()
+            choice = input(f"enter number(1-{len(actions)+1}): ").strip()
+            if choice == "5":
+                print("Goodbye")
+                break
+            action = actions.get(choice)
+            if action is None:
+                print(f"please choose betwen 1 and {len(actions)+1}")
+                continue
+            action(todo)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        print("\n****Goodby****")
+    
 def print_menu() -> None:
     print("===== To-do list management system =====")
     print("1- add task")
