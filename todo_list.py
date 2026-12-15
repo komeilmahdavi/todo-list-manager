@@ -7,12 +7,14 @@ class ToDoList:
     def __init__(self):
         self.tasks_list = []
         self.last_id = 0
+        self.load()
     
     def add_task(self, name: str, description: str, priority: str) -> Task:
+        new_task = Task(self.last_id+1, name, description, priority)
         self.last_id += 1
-        new_task = Task(self.last_id, name, description, priority)
         self.tasks_list.append(new_task)
         return new_task
+    
     def get_all(self) -> list[Task]:
         return self.tasks_list
     
@@ -25,8 +27,8 @@ class ToDoList:
     
     def search(self, keyword: str) -> list[Task]:
         results = []
-        for task in self.tasks_list:
-            if keyword.lower() in task.name.lower():
+        for task in self.tasks_list:    
+            if keyword.lower() in (task.name).lower():
                 results.append(task)
         return results
     
@@ -48,24 +50,22 @@ class ToDoList:
         except (ValueError,FileNotFoundError):
             last_id_read = 0
 
-        self.tasks_list = []
         count_id = set()
         try:
             with open(file_name, "r", encoding="utf-8",newline="") as file:
                 data = csv.DictReader(file)            
                 for row in data:
-                    if any(Value is None for Value in row.values()):
+                    if any(value is None for value in row.values()):
                         continue
                     try:
                         id = int(row["id"])
                         if id in count_id:
-                            raise ValueError
-                        else:    
-                            count_id.add(id)
+                            continue 
                         name = row["name"]
                         description = row["description"]
                         priority = row["priority"]
                         task = Task(id, name, description, priority)
+                        count_id.add(id)
                         self.tasks_list.append(task)
                     except (ValueError,KeyError):
                         continue
